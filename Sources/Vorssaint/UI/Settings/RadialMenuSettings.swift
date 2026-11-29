@@ -798,6 +798,9 @@ private struct RadialItemEditor: View {
     @State private var shortcutMessage: ShortcutMessage?
     @State private var isFetchingFavicon = false
     @State private var faviconStatus: FaviconFetchStatus?
+    /// True when the last file chosen for a script slice was refused because
+    /// it cannot be run.
+    @State private var chosenFileRejected = false
 
     enum FaviconFetchStatus {
         case success
@@ -852,6 +855,7 @@ private struct RadialItemEditor: View {
                     Text(text.kindURL).tag(RadialMenuItem.Kind.url)
                     Text(text.kindShortcut).tag(RadialMenuItem.Kind.shortcut)
                     Text(text.kindAppleShortcut).tag(RadialMenuItem.Kind.appleShortcut)
+                    Text(text.kindScript).tag(RadialMenuItem.Kind.script)
                     if !availableTools.isEmpty {
                         Text(text.kindTool).tag(RadialMenuItem.Kind.tool)
                     }
@@ -891,6 +895,18 @@ private struct RadialItemEditor: View {
             }
             if item.kind == .appleShortcut {
                 appleShortcutsStatus
+            }
+            if item.kind == .script, chosenFileRejected {
+                Text(text.scriptNotExecutable)
+                    .font(.caption)
+                    .foregroundStyle(.orange)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            if item.kind == .script {
+                Text(text.scriptCaption)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             if item.kind == .submenu {
                 Text(text.submenuCaption)
@@ -983,6 +999,7 @@ private struct RadialItemEditor: View {
             item.kind = kind
             shortcutMessage = nil
             faviconStatus = nil
+            chosenFileRejected = false
             if kind != .url { item.customIconData = nil }
             switch kind {
             case .appleShortcut:
@@ -1003,11 +1020,15 @@ private struct RadialItemEditor: View {
         switch item.kind {
         case .app:
             LabeledContent(text.kindApp) {
-                Button(chooseTitle) { choose(applications: true) }
+                Button(chooseTitle) { choose(.app) }
             }
         case .file:
             LabeledContent(text.kindFile) {
-                Button(chooseTitle) { choose(applications: false) }
+                Button(chooseTitle) { choose(.file) }
+            }
+        case .script:
+            LabeledContent(text.kindScript) {
+                Button(chooseTitle) { choose(.script) }
             }
         case .url:
             VStack(alignment: .leading, spacing: 6) {
@@ -1138,12 +1159,13 @@ private struct RadialItemEditor: View {
         return RadialMenuIconStore.fileName(for: item.payload)
     }
 
-    private func choose(applications: Bool) {
+    private func choose(_ kind: RadialMenuItem.Kind) {
         let panel = NSOpenPanel()
         panel.allowsMultipleSelection = false
         panel.canChooseFiles = true
-        panel.canChooseDirectories = !applications
-        if applications {
+        // A script slice takes a file, never a folder; a file slice takes either.
+        panel.canChooseDirectories = kind == .file
+        if kind == .app {
             panel.allowedContentTypes = [.applicationBundle]
             panel.directoryURL = URL(fileURLWithPath: "/Applications")
         }
@@ -1164,6 +1186,13 @@ private struct RadialItemEditor: View {
     }
 
     private func applyChosen(_ url: URL) {
+        // A script slice runs its file directly, so a document that cannot be
+        // run is refused here, not saved to fail later with a beep.
+        if item.kind == .script, !RadialMenuSupport.isRunnableScript(atPath: url.path) {
+            chosenFileRejected = true
+            return
+        }
+        chosenFileRejected = false
         RadialMenuIconStore.invalidate(item.payload)
         item.payload = url.path
     }

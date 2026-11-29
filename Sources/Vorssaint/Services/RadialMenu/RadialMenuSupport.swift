@@ -226,13 +226,13 @@ enum RadialMenuProfilePreset: String, CaseIterable, Identifiable {
     }
 }
 
-/// One action on the wheel. `payload` carries the target: an app or file path,
-/// a link, tool, media or window-layout identifier, a shortcut storage value,
-/// or the identifier of a shortcut from the Shortcuts app. Submenus keep their
-/// actions in `children`.
+/// One action on the wheel. `payload` carries the target: an app, file or
+/// script path, a link, tool, media or window-layout identifier, a shortcut
+/// storage value, or the identifier of a shortcut from the Shortcuts app.
+/// Submenus keep their actions in `children`.
 struct RadialMenuItem: Codable, Identifiable, Equatable {
     enum Kind: String, Codable, CaseIterable {
-        case app, file, url, shortcut, appleShortcut, tool, quickToggle, windowLayout, media, submenu
+        case app, file, url, shortcut, appleShortcut, script, tool, quickToggle, windowLayout, media, submenu
     }
 
     var id = UUID()
@@ -268,6 +268,7 @@ struct RadialMenuItem: Codable, Identifiable, Equatable {
         case .url: return "link"
         case .shortcut: return "command"
         case .appleShortcut: return "square.2.layers.3d"
+        case .script: return "terminal"
         case .tool: return tool?.symbolName ?? "wrench.and.screwdriver"
         case .quickToggle: return quickToggle?.symbolName ?? "togglepower"
         case .windowLayout: return windowLayoutAction?.symbolName ?? AppFeature.windowLayout.symbolName
@@ -726,7 +727,7 @@ enum RadialMenuSupport {
     /// disagree about what belongs on a wheel.
     static func isValidPayload(_ item: RadialMenuItem) -> Bool {
         switch item.kind {
-        case .app, .file: return !item.payload.isEmpty
+        case .app, .file, .script: return !item.payload.isEmpty
         case .url: return normalizedURL(item.payload) != nil
         case .shortcut: return GlobalShortcut(storageValue: item.payload) != nil
         case .appleShortcut: return UUID(uuidString: item.payload) != nil
@@ -1020,6 +1021,17 @@ enum RadialMenuSupport {
     /// answering it is not a stuck command. The tool is still bounded, so one
     /// that never returns does not hold a thread for good.
     static let appleShortcutTimeout: TimeInterval = 60
+
+    /// Whether a script slice can run this file: a file, not a folder or an
+    /// app bundle, that the user may execute. The editor checks it when the
+    /// file is chosen. Saved slices are not checked on load, because a
+    /// restored backup may point to a script that only exists on another Mac.
+    static func isRunnableScript(atPath path: String) -> Bool {
+        var isDirectory: ObjCBool = false
+        guard FileManager.default.fileExists(atPath: path, isDirectory: &isDirectory),
+              !isDirectory.boolValue else { return false }
+        return FileManager.default.isExecutableFile(atPath: path)
+    }
 
     /// Reads `shortcuts list --show-identifiers`: one "Name (IDENTIFIER)" per
     /// line. The identifier is the last parenthesized part, so a name with

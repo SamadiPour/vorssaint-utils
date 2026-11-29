@@ -27,6 +27,7 @@ struct RadialMenuFeatureStrings {
     let kindURL: String
     let kindShortcut: String
     let kindAppleShortcut: String
+    let kindScript: String
     let kindTool: String
     let kindMedia: String
     let kindSubmenu: String
@@ -112,6 +113,8 @@ struct RadialMenuFeatureStrings {
     let appleShortcutMissing: String
     let appleShortcutsLoadFailed: String
     let appleShortcutsRetry: String
+    let scriptCaption: String
+    let scriptNotExecutable: String
 }
 
 extension FeatureStrings {
@@ -161,6 +164,7 @@ extension RadialMenuFeatureStrings {
         kindURL: "Open a link",
         kindShortcut: "Press a shortcut",
         kindAppleShortcut: "Run from Shortcuts",
+        kindScript: "Run a script",
         kindTool: "Vorssaint tool",
         kindMedia: "Media control",
         kindSubmenu: "Submenu",
@@ -245,7 +249,9 @@ extension RadialMenuFeatureStrings {
         appleShortcutsEmpty: "No shortcuts found. Create one in the Shortcuts app.",
         appleShortcutMissing: "Shortcut not found",
         appleShortcutsLoadFailed: "Could not read your shortcuts from the Shortcuts app.",
-        appleShortcutsRetry: "Try again"
+        appleShortcutsRetry: "Try again",
+        scriptCaption: "Runs this executable file with no input. Its output is not shown, and a beep means it failed.",
+        scriptNotExecutable: "This file is not executable, so it was not chosen. Make it executable with chmod +x, or choose another file."
     )
 
     static let ptBR = RadialMenuFeatureStrings(
@@ -272,6 +278,7 @@ extension RadialMenuFeatureStrings {
         kindURL: "Abrir um link",
         kindShortcut: "Pressionar um atalho",
         kindAppleShortcut: "Executar do app Atalhos",
+        kindScript: "Executar um script",
         kindTool: "Ferramenta do Vorssaint",
         kindMedia: "Controle de mídia",
         kindSubmenu: "Submenu",
@@ -356,7 +363,9 @@ extension RadialMenuFeatureStrings {
         appleShortcutsEmpty: "Nenhum atalho encontrado. Crie um no app Atalhos.",
         appleShortcutMissing: "Atalho não encontrado",
         appleShortcutsLoadFailed: "Não foi possível ler seus atalhos do app Atalhos.",
-        appleShortcutsRetry: "Tentar novamente"
+        appleShortcutsRetry: "Tentar novamente",
+        scriptCaption: "Executa este arquivo executável sem entrada. A saída não é exibida, e um bipe indica que ele falhou.",
+        scriptNotExecutable: "Este arquivo não é executável, então não foi escolhido. Torne-o executável com chmod +x ou escolha outro arquivo."
     )
 
     static let tr = RadialMenuFeatureStrings(
@@ -383,6 +392,7 @@ extension RadialMenuFeatureStrings {
         kindURL: "Bağlantı aç",
         kindShortcut: "Kısayola bas",
         kindAppleShortcut: "Kestirmeler’den çalıştır",
+        kindScript: "Betik çalıştır",
         kindTool: "Vorssaint aracı",
         kindMedia: "Ortam denetimi",
         kindSubmenu: "Alt menü",
@@ -467,7 +477,9 @@ extension RadialMenuFeatureStrings {
         appleShortcutsEmpty: "Kestirme bulunamadı. Kestirmeler uygulamasında bir tane oluşturun.",
         appleShortcutMissing: "Kestirme bulunamadı",
         appleShortcutsLoadFailed: "Kestirmeleriniz Kestirmeler uygulamasından okunamadı.",
-        appleShortcutsRetry: "Yeniden dene"
+        appleShortcutsRetry: "Yeniden dene",
+        scriptCaption: "Bu çalıştırılabilir dosyayı girdi olmadan çalıştırır. Çıktısı gösterilmez, bip sesi başarısız olduğu anlamına gelir.",
+        scriptNotExecutable: "Bu dosya çalıştırılabilir değil, bu yüzden seçilmedi. chmod +x ile çalıştırılabilir yapın veya başka bir dosya seçin."
     )
 
     static let ru = RadialMenuFeatureStrings(
@@ -494,6 +506,7 @@ extension RadialMenuFeatureStrings {
         kindURL: "Открыть ссылку",
         kindShortcut: "Нажать сочетание клавиш",
         kindAppleShortcut: "Запустить из «Быстрых команд»",
+        kindScript: "Запустить скрипт",
         kindTool: "Инструмент Vorssaint",
         kindMedia: "Управление медиа",
         kindSubmenu: "Подменю",
@@ -578,7 +591,9 @@ extension RadialMenuFeatureStrings {
         appleShortcutsEmpty: "Быстрые команды не найдены. Создайте команду в приложении «Быстрые команды».",
         appleShortcutMissing: "Быстрая команда не найдена",
         appleShortcutsLoadFailed: "Не удалось прочитать быстрые команды из приложения «Быстрые команды».",
-        appleShortcutsRetry: "Повторить"
+        appleShortcutsRetry: "Повторить",
+        scriptCaption: "Запускает этот исполняемый файл без входных данных. Вывод не показывается, а звуковой сигнал означает ошибку.",
+        scriptNotExecutable: "Этот файл не исполняемый, поэтому он не выбран. Сделайте его исполняемым командой chmod +x или выберите другой файл."
     )
 
     static let es = RadialMenuFeatureStrings(
@@ -605,6 +620,7 @@ extension RadialMenuFeatureStrings {
         kindURL: "Abrir un enlace",
         kindShortcut: "Pulsar un atajo",
         kindAppleShortcut: "Ejecutar desde Atajos",
+        kindScript: "Ejecutar un script",
         kindTool: "Herramienta de Vorssaint",
         kindMedia: "Control multimedia",
         kindSubmenu: "Submenú",
@@ -689,7 +705,9 @@ extension RadialMenuFeatureStrings {
         appleShortcutsEmpty: "No se encontraron atajos. Crea uno en la app Atajos.",
         appleShortcutMissing: "Atajo no encontrado",
         appleShortcutsLoadFailed: "No se pudieron leer tus atajos de la app Atajos.",
-        appleShortcutsRetry: "Reintentar"
+        appleShortcutsRetry: "Reintentar",
+        scriptCaption: "Ejecuta este archivo ejecutable sin entrada. Su salida no se muestra, y un pitido indica que falló.",
+        scriptNotExecutable: "Este archivo no es ejecutable, así que no se eligió. Hazlo ejecutable con chmod +x o elige otro archivo."
     )
 
     static let sk = RadialMenuFeatureStrings(
@@ -716,6 +734,7 @@ extension RadialMenuFeatureStrings {
         kindURL: "Otvoriť odkaz",
         kindShortcut: "Stlačiť skratku",
         kindAppleShortcut: "Spustiť zo Skratiek",
+        kindScript: "Spustiť skript",
         kindTool: "Nástroj Vorssaint",
         kindMedia: "Ovládanie médií",
         kindSubmenu: "Podmenu",
@@ -800,7 +819,9 @@ extension RadialMenuFeatureStrings {
         appleShortcutsEmpty: "Nenašli sa žiadne skratky. Vytvorte si nejakú v apke Skratky.",
         appleShortcutMissing: "Skratka sa nenašla",
         appleShortcutsLoadFailed: "Skratky sa nepodarilo načítať z apky Skratky.",
-        appleShortcutsRetry: "Skúsiť znova"
+        appleShortcutsRetry: "Skúsiť znova",
+        scriptCaption: "Spustí tento spustiteľný súbor bez vstupu. Výstup sa nezobrazí a pípnutie znamená chybu.",
+        scriptNotExecutable: "Tento súbor nie je spustiteľný, preto sa nevybral. Urobte ho spustiteľným pomocou chmod +x alebo vyberte iný súbor."
     )
 
     static let de = RadialMenuFeatureStrings(
@@ -827,6 +848,7 @@ extension RadialMenuFeatureStrings {
         kindURL: "Link öffnen",
         kindShortcut: "Kurzbefehl drücken",
         kindAppleShortcut: "Über Kurzbefehle ausführen",
+        kindScript: "Skript ausführen",
         kindTool: "Vorssaint-Werkzeug",
         kindMedia: "Mediensteuerung",
         kindSubmenu: "Untermenü",
@@ -911,7 +933,9 @@ extension RadialMenuFeatureStrings {
         appleShortcutsEmpty: "Keine Kurzbefehle gefunden. Erstellen Sie einen in der App „Kurzbefehle“.",
         appleShortcutMissing: "Kurzbefehl nicht gefunden",
         appleShortcutsLoadFailed: "Ihre Kurzbefehle konnten nicht aus der App „Kurzbefehle“ gelesen werden.",
-        appleShortcutsRetry: "Erneut versuchen"
+        appleShortcutsRetry: "Erneut versuchen",
+        scriptCaption: "Führt diese ausführbare Datei ohne Eingabe aus. Die Ausgabe wird nicht angezeigt, und ein Signalton bedeutet einen Fehler.",
+        scriptNotExecutable: "Diese Datei ist nicht ausführbar und wurde deshalb nicht übernommen. Machen Sie sie mit chmod +x ausführbar oder wählen Sie eine andere Datei."
     )
 
     static let fr = RadialMenuFeatureStrings(
@@ -938,6 +962,7 @@ extension RadialMenuFeatureStrings {
         kindURL: "Ouvrir un lien",
         kindShortcut: "Appuyer sur un raccourci",
         kindAppleShortcut: "Exécuter depuis Raccourcis",
+        kindScript: "Exécuter un script",
         kindTool: "Outil Vorssaint",
         kindMedia: "Contrôle multimédia",
         kindSubmenu: "Sous-menu",
@@ -1022,7 +1047,9 @@ extension RadialMenuFeatureStrings {
         appleShortcutsEmpty: "Aucun raccourci trouvé. Créez-en un dans l’app Raccourcis.",
         appleShortcutMissing: "Raccourci introuvable",
         appleShortcutsLoadFailed: "Impossible de lire vos raccourcis depuis l’app Raccourcis.",
-        appleShortcutsRetry: "Réessayer"
+        appleShortcutsRetry: "Réessayer",
+        scriptCaption: "Exécute ce fichier exécutable sans entrée. Sa sortie n’est pas affichée, et un bip signale un échec.",
+        scriptNotExecutable: "Ce fichier n’est pas exécutable, il n’a donc pas été choisi. Rendez-le exécutable avec chmod +x ou choisissez un autre fichier."
     )
 
     static let it = RadialMenuFeatureStrings(
@@ -1049,6 +1076,7 @@ extension RadialMenuFeatureStrings {
         kindURL: "Apri un link",
         kindShortcut: "Premi un’abbreviazione",
         kindAppleShortcut: "Esegui da Comandi Rapidi",
+        kindScript: "Esegui uno script",
         kindTool: "Strumento Vorssaint",
         kindMedia: "Controllo multimediale",
         kindSubmenu: "Sottomenu",
@@ -1133,7 +1161,9 @@ extension RadialMenuFeatureStrings {
         appleShortcutsEmpty: "Nessun comando rapido trovato. Creane uno nell’app Comandi Rapidi.",
         appleShortcutMissing: "Comando rapido non trovato",
         appleShortcutsLoadFailed: "Impossibile leggere i tuoi comandi rapidi dall’app Comandi Rapidi.",
-        appleShortcutsRetry: "Riprova"
+        appleShortcutsRetry: "Riprova",
+        scriptCaption: "Esegue questo file eseguibile senza input. L’output non viene mostrato e un segnale acustico indica un errore.",
+        scriptNotExecutable: "Questo file non è eseguibile, quindi non è stato scelto. Rendilo eseguibile con chmod +x o scegli un altro file."
     )
 
     static let ja = RadialMenuFeatureStrings(
@@ -1160,6 +1190,7 @@ extension RadialMenuFeatureStrings {
         kindURL: "リンクを開く",
         kindShortcut: "ショートカットを押す",
         kindAppleShortcut: "ショートカットAppから実行",
+        kindScript: "スクリプトを実行",
         kindTool: "Vorssaintのツール",
         kindMedia: "メディアコントロール",
         kindSubmenu: "サブメニュー",
@@ -1244,7 +1275,9 @@ extension RadialMenuFeatureStrings {
         appleShortcutsEmpty: "ショートカットが見つかりません。ショートカットAppで作成してください。",
         appleShortcutMissing: "ショートカットが見つかりません",
         appleShortcutsLoadFailed: "ショートカットAppからショートカットを読み込めませんでした。",
-        appleShortcutsRetry: "再試行"
+        appleShortcutsRetry: "再試行",
+        scriptCaption: "この実行可能ファイルを入力なしで実行します。出力は表示されず、失敗した場合はビープ音が鳴ります。",
+        scriptNotExecutable: "このファイルは実行可能ではないため、選択されませんでした。chmod +x で実行可能にするか、別のファイルを選択してください。"
     )
 
     static let ko = RadialMenuFeatureStrings(
@@ -1271,6 +1304,7 @@ extension RadialMenuFeatureStrings {
         kindURL: "링크 열기",
         kindShortcut: "단축키 누르기",
         kindAppleShortcut: "단축어에서 실행",
+        kindScript: "스크립트 실행",
         kindTool: "Vorssaint 도구",
         kindMedia: "미디어 제어",
         kindSubmenu: "하위 메뉴",
@@ -1355,7 +1389,9 @@ extension RadialMenuFeatureStrings {
         appleShortcutsEmpty: "단축어가 없습니다. 단축어 앱에서 만들어 보세요.",
         appleShortcutMissing: "단축어를 찾을 수 없음",
         appleShortcutsLoadFailed: "단축어 앱에서 단축어를 읽을 수 없습니다.",
-        appleShortcutsRetry: "다시 시도"
+        appleShortcutsRetry: "다시 시도",
+        scriptCaption: "이 실행 파일을 입력 없이 실행합니다. 출력은 표시되지 않으며, 실패하면 경고음이 울립니다.",
+        scriptNotExecutable: "이 파일은 실행 파일이 아니어서 선택되지 않았습니다. chmod +x로 실행 가능하게 만들거나 다른 파일을 선택하세요."
     )
 
     static let zhHans = RadialMenuFeatureStrings(
@@ -1382,6 +1418,7 @@ extension RadialMenuFeatureStrings {
         kindURL: "打开链接",
         kindShortcut: "按下快捷键",
         kindAppleShortcut: "从快捷指令运行",
+        kindScript: "运行脚本",
         kindTool: "Vorssaint 工具",
         kindMedia: "媒体控制",
         kindSubmenu: "子菜单",
@@ -1466,7 +1503,9 @@ extension RadialMenuFeatureStrings {
         appleShortcutsEmpty: "未找到快捷指令。请在“快捷指令”App 中创建。",
         appleShortcutMissing: "未找到快捷指令",
         appleShortcutsLoadFailed: "无法从“快捷指令”App 读取快捷指令。",
-        appleShortcutsRetry: "重试"
+        appleShortcutsRetry: "重试",
+        scriptCaption: "不带输入运行此可执行文件。不会显示输出，发出提示音表示运行失败。",
+        scriptNotExecutable: "此文件不可执行，因此未被选择。请使用 chmod +x 将其设为可执行，或选择其他文件。"
     )
 
     static let zhTW = RadialMenuFeatureStrings(
@@ -1493,6 +1532,7 @@ extension RadialMenuFeatureStrings {
         kindURL: "打開連結",
         kindShortcut: "按下快速鍵",
         kindAppleShortcut: "從捷徑執行",
+        kindScript: "執行腳本",
         kindTool: "Vorssaint 工具",
         kindMedia: "媒體控制",
         kindSubmenu: "子選單",
@@ -1577,7 +1617,9 @@ extension RadialMenuFeatureStrings {
         appleShortcutsEmpty: "找不到捷徑。請在「捷徑」App 中製作。",
         appleShortcutMissing: "找不到捷徑",
         appleShortcutsLoadFailed: "無法從「捷徑」App 讀取捷徑。",
-        appleShortcutsRetry: "重試"
+        appleShortcutsRetry: "重試",
+        scriptCaption: "不帶輸入執行此可執行檔案。不會顯示輸出，發出提示聲表示執行失敗。",
+        scriptNotExecutable: "此檔案無法執行，因此未被選取。請用 chmod +x 將其設為可執行，或選擇其他檔案。"
     )
 
     static let zhHK = RadialMenuFeatureStrings(
@@ -1604,6 +1646,7 @@ extension RadialMenuFeatureStrings {
         kindURL: "打開連結",
         kindShortcut: "按下快速鍵",
         kindAppleShortcut: "從捷徑執行",
+        kindScript: "執行腳本",
         kindTool: "Vorssaint 工具",
         kindMedia: "媒體控制",
         kindSubmenu: "子選單",
@@ -1688,7 +1731,9 @@ extension RadialMenuFeatureStrings {
         appleShortcutsEmpty: "找不到捷徑。請在「捷徑」App 中製作。",
         appleShortcutMissing: "找不到捷徑",
         appleShortcutsLoadFailed: "無法從「捷徑」App 讀取捷徑。",
-        appleShortcutsRetry: "再試"
+        appleShortcutsRetry: "再試",
+        scriptCaption: "不帶輸入執行此可執行檔案。不會顯示輸出，發出提示聲表示執行失敗。",
+        scriptNotExecutable: "此檔案無法執行，因此未被選取。請用 chmod +x 將其設為可執行，或選擇其他檔案。"
     )
     static let uk = RadialMenuFeatureStrings(
         pageTitle: "Радіальне меню",
@@ -1714,6 +1759,7 @@ extension RadialMenuFeatureStrings {
         kindURL: "Відкрити посилання",
         kindShortcut: "Натисніть клавіатурне скорочення",
         kindAppleShortcut: "Запустити зі «Швидких команд»",
+        kindScript: "Запустити скрипт",
         kindTool: "Інструмент Vorssaint",
         kindMedia: "Керування медіа",
         kindSubmenu: "Підменю",
@@ -1798,6 +1844,8 @@ extension RadialMenuFeatureStrings {
         appleShortcutsEmpty: "Швидких команд не знайдено. Створіть команду в програмі «Швидкі команди».",
         appleShortcutMissing: "Швидку команду не знайдено",
         appleShortcutsLoadFailed: "Не вдалося прочитати швидкі команди з програми «Швидкі команди».",
-        appleShortcutsRetry: "Спробувати знову"
+        appleShortcutsRetry: "Спробувати знову",
+        scriptCaption: "Запускає цей виконуваний файл без вхідних даних. Вивід не показується, а звуковий сигнал означає помилку.",
+        scriptNotExecutable: "Цей файл не виконуваний, тому його не вибрано. Зробіть його виконуваним командою chmod +x або виберіть інший файл."
     )
 }

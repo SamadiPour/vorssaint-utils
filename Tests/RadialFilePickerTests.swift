@@ -62,6 +62,7 @@ enum RadialFilePickerTests {
 
     final class ItemState {
         var item: RadialMenuItem
+        var chosenFileRejected = false
         init(_ item: RadialMenuItem) { self.item = item }
     }
 
@@ -82,7 +83,7 @@ enum RadialFilePickerTests {
         reset()
         let editor = Editor(state: ItemState(original))
         let editorWindow = NSApp.keyWindow
-        editor.choose(applications: true)
+        editor.choose(.app)
         guard let appPanel = Panel.current else {
             suite.expect(false, "radial app selection creates a panel")
             return
@@ -111,7 +112,7 @@ enum RadialFilePickerTests {
                                 (.abort, appURL as URL?), (.OK, nil)] {
             reset()
             let editor = Editor(state: ItemState(original))
-            editor.choose(applications: true)
+            editor.choose(.app)
             Panel.current?.finish(response, url: url)
             suite.expect(editor.item == original && RadialMenuIconStore.invalidated.isEmpty,
                          "cancelled, aborted and empty radial selections leave the item untouched")
@@ -121,7 +122,7 @@ enum RadialFilePickerTests {
         let fileEditor = Editor(state: ItemState(RadialMenuItem(kind: .file, payload: "/Old")))
         for path in ["/Users/example/report.txt", "/Users/example/Documents"] {
             let previous = fileEditor.item
-            fileEditor.choose(applications: false)
+            fileEditor.choose(.file)
             guard let panel = Panel.current else {
                 suite.expect(false, "radial file selection creates a panel")
                 return
@@ -137,6 +138,39 @@ enum RadialFilePickerTests {
                          "reopening the radial picker replaces the current path and invalidates its icon")
         }
 
+        reset()
+        let scripts = FileManager.default.temporaryDirectory
+            .appending(path: "vorss-radial-picker-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: scripts) }
+        try? FileManager.default.createDirectory(at: scripts, withIntermediateDirectories: true)
+        let runnable = scripts.appending(path: "stamp-date")
+        let document = scripts.appending(path: "notes.txt")
+        FileManager.default.createFile(atPath: runnable.path, contents: Data("#!/bin/sh\n".utf8),
+                                       attributes: [.posixPermissions: 0o755])
+        FileManager.default.createFile(atPath: document.path, contents: Data("notes\n".utf8),
+                                       attributes: [.posixPermissions: 0o644])
+        let scriptOriginal = RadialMenuItem(kind: .script, payload: "~/bin/old-script")
+        let scriptEditor = Editor(state: ItemState(scriptOriginal))
+        scriptEditor.choose(.script)
+        guard let scriptPanel = Panel.current else {
+            suite.expect(false, "radial script selection creates a panel")
+            return
+        }
+        suite.expect(scriptPanel.canChooseFiles && !scriptPanel.canChooseDirectories
+                     && !scriptPanel.allowsMultipleSelection && scriptPanel.allowedContentTypes.isEmpty,
+                     "the radial script picker accepts a single file and no folder")
+        scriptPanel.finish(.OK, url: document)
+        suite.expect(scriptEditor.item == scriptOriginal && scriptEditor.chosenFileRejected
+                     && RadialMenuIconStore.invalidated.isEmpty,
+                     "a script slice refuses a file that cannot be run and keeps its previous script")
+        scriptEditor.choose(.script)
+        Panel.current?.finish(.OK, url: runnable)
+        var expectedScript = scriptOriginal
+        expectedScript.payload = runnable.path
+        suite.expect(scriptEditor.item == expectedScript && !scriptEditor.chosenFileRejected
+                     && RadialMenuIconStore.invalidated == [scriptOriginal.payload],
+                     "choosing an executable file for a script slice saves it and clears the refusal")
+
         for missingWindow in [true, false] {
             for response in [NSApplication.ModalResponse.OK, .cancel, .abort] {
                 reset()
@@ -145,7 +179,7 @@ enum RadialFilePickerTests {
                 Panel.modalResponse = response
                 Panel.modalURL = appURL
                 let editor = Editor(state: ItemState(original))
-                editor.choose(applications: true)
+                editor.choose(.app)
                 var expected = original
                 if response == .OK { expected.payload = appURL.path }
                 suite.expect(Panel.current?.ranModal == true && Panel.current?.parent == nil
